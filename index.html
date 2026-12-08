@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VAK വ്യക്തിത്വ നിർണ്ണയം</title>
+<meta name="description" content="Visual, Auditory, Kinesthetic വ്യക്തിത്വ നിർണ്ണയം — സർട്ടിഫിക്കറ്റ് സഹിതം">
+<meta name="theme-color" content="#5b4bf0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VAK">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 16 0v3.5a3 3 0 0 1-3 3h-.5A2.5 2.5 0 0 0 14 19v.5a2.5 2.5 0 0 1-5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v5.5A7.5 7.5 0 0 1 12.5 22h-1A7 7 0 0 1 5 17.7L3 13.5a1.6 1.6 0 0 1 2.7-1.6L8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar no-print">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="logo"><i></i><i></i><i></i></span><b>VAK വ്യക്തിത്വ നിർണ്ണയം</b></div>
+    <button type="button" class="link-btn" onclick="resetAssessment()">വീണ്ടും തുടങ്ങുക</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="chips">
+      <span class="chip v"><svg><use href="#i-eye"/></svg>Visual</span>
+      <span class="chip a"><svg><use href="#i-ear"/></svg>Auditory</span>
+      <span class="chip k"><svg><use href="#i-hand"/></svg>Kinesthetic</span>
+    </div>
+    <h1>നിങ്ങൾ എങ്ങനെയാണ് പഠിക്കുന്നത്, ഇടപഴകുന്നത്?</h1>
+    <p>കാണുന്നതിലൂടെയോ (<b>Visual</b>), കേൾക്കുന്നതിലൂടെയോ (<b>Auditory</b>), അനുഭവിച്ചറിഞ്ഞും പ്രവർത്തിച്ചുമാണോ (<b>Kinesthetic</b>) കാര്യങ്ങൾ കൂടുതൽ വ്യക്തമായി മനസ്സിലാക്കുന്നത് എന്ന് ലളിതമായ ചോദ്യങ്ങളിലൂടെ കണ്ടെത്താം. അവസാനം നിങ്ങളുടെ പേരിൽ ഒരു സർട്ടിഫിക്കറ്റും ലഭിക്കും.</p>
+
+    <div class="field">
+      <label for="participantName">പേര് <span class="req">*</span></label>
+      <input id="participantName" type="text" autocomplete="name" placeholder="നിങ്ങളുടെ പേര് ഇവിടെ നൽകുക" oninput="handleNameInput()">
+      <p id="nameErrorMsg" class="err" hidden>റിസൾട്ട് കാണുന്നതിന് മുമ്പ് ദയവായി പേര് നിർബന്ധമായും നൽകുക.</p>
+    </div>
+
+    <div class="modes" role="tablist" aria-label="വിഭാഗം തിരഞ്ഞെടുക്കുക">
+      <button id="tab-adults" type="button" role="tab" class="mode active" onclick="switchMode('adults')">
+        <span><b>മുതിർന്നവർ &amp; കൗമാരക്കാർ</b><small>24 ചോദ്യങ്ങൾ • വ്യക്തിത്വ &amp; ബന്ധ വിശകലനം</small></span><em>24</em>
+      </button>
+      <button id="tab-kids" type="button" role="tab" class="mode" onclick="switchMode('kids')">
+        <span><b>ചെറിയ കുട്ടികൾക്ക്</b><small>16 ചോദ്യങ്ങൾ • സ്വഭാവ &amp; മാർഗ്ഗനിർദ്ദേശം</small></span><em>16</em>
+      </button>
+    </div>
+    <div id="kidsHelperBanner" class="note-amber" hidden><b>കുട്ടികൾക്കും മാതാപിതാക്കൾക്കും:</b> ചെറിയ കുട്ടികളുടെ കാര്യത്തിൽ മാതാപിതാക്കളോ മുതിർന്നവരോ കുട്ടിയുടെ ദൈനംദിന പെരുമാറ്റം ശ്രദ്ധിച്ച് ലളിതമായി ചോദ്യങ്ങൾ വായിച്ചു കൊടുത്ത് ഉത്തരം തിരഞ്ഞെടുക്കുക. ഒന്നിലധികം സ്വഭാവങ്ങൾ കാണുന്നുണ്ടെങ്കിൽ ഒന്നിലധികം ഓപ്ഷനുകളും തിരഞ്ഞെടുക്കാം.</div>
+  </section>
+
+  <section class="progress no-print" aria-live="polite">
+    <div class="progress-top"><span>പൂർത്തിയായ ചോദ്യങ്ങൾ: <b id="answeredCountText">0</b> / <b id="totalQuestionsText">24</b></span><b id="progressPercentText">0%</b></div>
+    <div class="track"><div id="progressBarFill" class="fill" style="width:0%"></div></div>
+    <p>ഓരോ ചോദ്യത്തിലും നിങ്ങൾക്ക് യോജിക്കുന്ന <b>ഒന്നോ അതിലധികമോ ഉത്തരങ്ങൾ</b> തിരഞ്ഞെടുക്കാം.</p>
+  </section>
+
+  <section id="questionsContainer" class="questions"></section>
+
+  <section class="submit no-print">
+    <h2>റിസൾട്ടും സർട്ടിഫിക്കറ്റും കാണുക</h2>
+    <p>പേര് നൽകിയ ശേഷം Visual, Auditory, Kinesthetic ശതമാനവും വിശദമായ കുറിപ്പും നിങ്ങളുടെ സർട്ടിഫിക്കറ്റും കാണാം.</p>
+    <div id="submitValidationMsg" class="err" hidden></div>
+    <button type="button" class="cta" onclick="calculateAndShowResult()">റിസൾട്ട് കാണുക</button>
+  </section>
+
+  <section id="resultSection" class="result" hidden>
+    <div class="card" id="resultCard">
+      <div class="res-head">
+        <div>
+          <div class="kicker">വ്യക്തിത്വ നിർണ്ണയ ഫലം</div>
+          <h2 id="resultNameHeading"></h2>
+          <p id="resultModeSubtitle" class="muted"></p>
+        </div>
+        <div class="badge" id="dominantBadge"><span id="dominantBadgeText"></span></div>
+      </div>
+      <p id="dominantDescriptionText" class="lead"></p>
+      <div class="bars">
+        <div class="bar v"><div class="bar-top"><span><svg><use href="#i-eye"/></svg>Visual (ദൃശ്യപരമായ സ്വഭാവം)</span><b id="visualPercentLabel">0%</b></div><div class="track"><div id="visualBarFill" class="fill" style="width:0%"></div></div><small id="visualScoreSub"></small></div>
+        <div class="bar a"><div class="bar-top"><span><svg><use href="#i-ear"/></svg>Auditory (ശ്രവണപരമായ സ്വഭാവം)</span><b id="auditoryPercentLabel">0%</b></div><div class="track"><div id="auditoryBarFill" class="fill" style="width:0%"></div></div><small id="auditoryScoreSub"></small></div>
+        <div class="bar k"><div class="bar-top"><span><svg><use href="#i-hand"/></svg>Kinesthetic (അനുഭവ / പ്രവൃത്തി സ്വഭാവം)</span><b id="kinestheticPercentLabel">0%</b></div><div class="track"><div id="kinestheticBarFill" class="fill" style="width:0%"></div></div><small id="kinestheticScoreSub"></small></div>
+      </div>
+    </div>
+
+    <div class="card cert-card no-print-cert">
+      <div class="kicker">നിങ്ങളുടെ സർട്ടിഫിക്കറ്റ്</div>
+      <img id="certPreview" alt="VAK സർട്ടിഫിക്കറ്റ്" class="cert-img">
+      <div class="actions no-print">
+        <button type="button" class="btn primary" onclick="saveCertPng()">⬇ ഇമേജ് (PNG) സേവ്</button>
+        <button type="button" class="btn" onclick="saveCertPdf()">⬇ PDF സേവ്</button>
+        <button type="button" class="btn wa" onclick="shareCert()">↗ ഷെയർ ചെയ്യുക</button>
+      </div>
+    </div>
+
+    <div class="card" id="guidanceNoteCard">
+      <span id="noteBadge" class="pill"></span>
+      <h3 id="noteTitle"></h3>
+      <div id="noteBlocksContainer" class="blocks"></div>
+      <div class="actions no-print">
+        <button id="saveResultBtn" type="button" class="btn primary" onclick="saveResultToFirebaseAndLocal()">റിസൾട്ട് സേവ് ചെയ്യുക</button>
+        <button type="button" class="btn" onclick="copyResultText()">കോപ്പി ചെയ്യുക</button>
+        <button type="button" class="btn" onclick="window.print()">പ്രിന്റ് / PDF</button>
+        <button type="button" class="btn ghost" onclick="resetAssessment()">വീണ്ടും തുടങ്ങുക</button>
+      </div>
+      <div id="actionFeedbackBanner" class="feedback" hidden></div>
+    </div>
+  </section>
+
+  <section id="adminPanelSection" class="card admin no-print" hidden>
+    <div class="admin-head">
+      <div><h2>സേവ് ചെയ്ത റെക്കോർഡുകൾ</h2><p id="firebaseStatusText" class="muted"></p></div>
+      <div class="actions">
+        <button type="button" class="btn sm" onclick="refreshAdminRecords()">റിഫ്രഷ്</button>
+        <button type="button" class="btn sm ghost" onclick="closeStealthAdminPanel()">മടങ്ങുക</button>
+      </div>
+    </div>
+    <div id="cloudBox" class="cloud-box" hidden>
+      <span id="cloudState"></span>
+      <input type="password" id="cloudPass" placeholder="Firebase admin password" autocomplete="current-password">
+      <button type="button" class="btn sm primary" onclick="cloudSignIn()">Cloud Sign-in</button>
+    </div>
+    <div class="admin-tools">
+      <input id="adminSearchInput" type="text" placeholder="പേര് തിരയുക..." oninput="renderAdminRecordsList()">
+      <select id="adminModeFilter" onchange="renderAdminRecordsList()">
+        <option value="all">എല്ലാ വിഭാഗങ്ങളും</option>
+        <option value="adults">മുതിർന്നവർ &amp; കൗമാരക്കാർ</option>
+        <option value="kids">ചെറിയ കുട്ടികൾക്ക്</option>
+      </select>
+      <button type="button" class="btn sm good" id="pdfBtn" onclick="downloadRecordsPdf()">⬇ PDF (എല്ലാം)</button>
+      <button type="button" class="btn sm" onclick="openPinDialog()">🔑 അഡ്മിൻ കോഡ് മാറ്റുക</button>
+      <button type="button" class="btn sm danger" onclick="clearAllAdminRecords()">എല്ലാം മായ്ക്കുക</button>
+    </div>
+    <label class="selall"><input type="checkbox" id="selAll" onchange="toggleSelectAll(this.checked)"> എല്ലാം തിരഞ്ഞെടുക്കുക</label>
+    <div id="adminSummaryCount" class="count"></div>
+    <div id="adminRecordsList" class="rec-list"></div>
+  </section>
+</main>
+
+<footer class="foot no-print">VAK വ്യക്തിത്വ നിർണ്ണയം • Visual • Auditory • Kinesthetic</footer>
+
+<div id="pinModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="modal-card">
+    <h3 id="pinTitle">അഡ്മിൻ കോഡ് മാറ്റുക</h3>
+    <label>ഇപ്പോഴത്തെ അഡ്മിൻ കോഡ്<input type="password" id="pinOld" autocomplete="off"></label>
+    <label>പുതിയ കോഡ് (കുറഞ്ഞത് 6 അക്ഷരം)<input type="password" id="pinNew" autocomplete="off"></label>
+    <label>പുതിയ കോഡ് വീണ്ടും<input type="password" id="pinNew2" autocomplete="off"></label>
+    <div id="pinMsg" class="modal-msg"></div>
+    <div class="actions end">
+      <button type="button" class="btn sm ghost" onclick="closePinDialog()">റദ്ദാക്കുക</button>
+      <button type="button" class="btn sm primary" onclick="savePin()">സേവ് ചെയ്യുക</button>
+    </div>
+  </div>
+</div>
+
+<button type="button" id="installBtn" class="install-btn no-print" hidden>📲 ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</button>
+
+<script src="config.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="cert.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+<script src="pwa.js?v=1"></script>
+</body>
+</html>

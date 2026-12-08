@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "comps": {
+      "$code": {
+        ".read": true,
+        "$name": {
+          ".write": "!data.exists() || newData.child('points').val() >= data.child('points').val()",
+          ".validate": "newData.hasChildren(['name','points'])"
+        }
+      }
+    },
+    "iq_sq": {
+      "records": {
+        ".read": "auth != null && auth.token.email == 'cvhakeem313@gmail.com'",
+        "$id": {
+          ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.token.email == 'cvhakeem313@gmail.com')",
+          ".validate": "newData.hasChildren(['name','score','tier','createdAt'])"
+        }
+      }
+    },
+    "vak": {
+      "records": {
+        ".read": "auth != null && auth.token.email == 'cvhakeem313@gmail.com'",
+        "$id": {
+          ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.token.email == 'cvhakeem313@gmail.com')",
+          ".validate": "newData.hasChildren(['name','mode','percentages','timestamp'])"
+        }
+      }
+    }
+  }
+}
