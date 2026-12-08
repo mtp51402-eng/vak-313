@@ -63,8 +63,8 @@ function updateProgress() {
   const pct = Math.round((answered / total) * 100);
   $('answeredCountText').textContent = answered;
   $('totalQuestionsText').textContent = total;
-  $('progressPercentText').textContent = `${pct}%`;
-  $('progressBarFill').style.width = `${pct}%`;
+  $('progressPercentText').textContent = ${pct}%;
+  $('progressBarFill').style.width = ${pct}%;
 }
 
 function clearNameError() {
@@ -80,6 +80,32 @@ async function validateNameOrBlock() {
     return null;
   }
   return nameVal;
+}
+
+async function saveResultToFirebase(res) {
+  try {
+    if (!window.firebase || !firebase.apps || !firebase.apps.length) {
+      console.warn('Firebase initialized ആയിട്ടില്ല');
+      return;
+    }
+    const db = firebase.database();
+    const recordData = {
+      name: res.name,
+      category: res.dominantTitle,
+      primaryType: res.primaryType,
+      mode: res.mode,
+      modeLabel: res.modeLabel,
+      answeredCount: res.answeredCount,
+      totalQuestions: res.totalQuestions,
+      counts: res.counts,
+      percentages: res.percentages,
+      createdAt: res.createdAt,
+      timestamp: res.timestamp
+    };
+    await db.ref('vak/records').push(recordData);
+  } catch (err) {
+    console.error('Firebase save error:', err);
+  }
 }
 
 async function calculateAndShowResult() {
@@ -107,7 +133,7 @@ async function calculateAndShowResult() {
   ].sort((a, b) => b.pct - a.pct || b.count - a.count);
   const primary = ranked[0], secondary = ranked[1];
   const isBlended = secondary.pct > 0 && primary.pct - secondary.pct <= 7;
-  const dominantTitle = isBlended ? `${primary.label} + ${secondary.label} വ്യക്തിത്വം` : `${primary.label} വ്യക്തിത്വം`;
+  const dominantTitle = isBlended ? ${primary.label} + ${secondary.label} വ്യക്തിത്വം : ${primary.label} വ്യക്തിത്വം;
   const typeDescriptions = {
     V: 'കാണുന്ന കാഴ്ചകൾ, രൂപങ്ങൾ, ക്രമീകരണങ്ങൾ, ദൃശ്യവ്യക്തത എന്നിവയിലൂടെ കാര്യങ്ങൾ വേഗം ഉൾക്കൊള്ളുകയും ഓർമ്മയിൽ സൂക്ഷിക്കുകയും ചെയ്യുന്ന സ്വഭാവമാണ് മുൻപന്തിയിൽ നിൽക്കുന്നത്.',
     A: 'കേൾക്കുന്ന ശബ്ദങ്ങൾ, സംഭാഷണങ്ങൾ, വാക്കുകൾ, വിശദീകരണങ്ങൾ എന്നിവയിലൂടെ കാര്യങ്ങൾ എളുപ്പത്തിൽ മനസ്സിലാക്കുകയും പങ്കുവെക്കുകയും ചെയ്യുന്ന സ്വഭാവമാണ് മുൻപന്തിയിൽ നിൽക്കുന്നത്.',
@@ -124,21 +150,22 @@ async function calculateAndShowResult() {
     timestamp: Date.now(),
   };
   renderResultView(latestResult);
+  saveResultToFirebase(latestResult);
   $('resultSection').hidden = false;
   $('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function renderResultView(res) {
   $('resultNameHeading').textContent = res.name;
-  $('resultModeSubtitle').textContent = `${res.modeLabel} • ${res.answeredCount}/${res.totalQuestions} ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകി`;
+  $('resultModeSubtitle').textContent = ${res.modeLabel} • ${res.answeredCount}/${res.totalQuestions} ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകി;
   $('dominantBadgeText').textContent = res.dominantTitle;
-  $('dominantBadge').style.background = `linear-gradient(110deg, ${COL[res.primaryType]}, ${COL_D[res.primaryType]})`;
+  $('dominantBadge').style.background = linear-gradient(110deg, ${COL[res.primaryType]}, ${COL_D[res.primaryType]});
   $('dominantDescriptionText').textContent = res.description;
   requestAnimationFrame(() => {
     [['V', 'visual'], ['A', 'auditory'], ['K', 'kinesthetic']].forEach(([k, n]) => {
-      $(n + 'PercentLabel').textContent = `${res.percentages[k]}%`;
-      $(n + 'BarFill').style.width = `${res.percentages[k]}%`;
-      $(n + 'ScoreSub').textContent = `${res.counts[k]} തിരഞ്ഞെടുപ്പുകൾ`;
+      $(n + 'PercentLabel').textContent = ${res.percentages[k]}%;
+      $(n + 'BarFill').style.width = ${res.percentages[k]}%;
+      $(n + 'ScoreSub').textContent = ${res.counts[k]} തിരഞ്ഞെടുപ്പുകൾ;
     });
   });
   const noteData = GUIDANCE_NOTES[res.mode][res.primaryType];
@@ -147,7 +174,7 @@ function renderResultView(res) {
   $('noteTitle').textContent = noteData.title;
   $('noteBlocksContainer').innerHTML = noteData.blocks.map(blk => `
     <div class="blk" style="--bc:${COL[res.primaryType]}"><h4>${blk.heading}</h4>
-    <ul>${blk.points.map(pt => `<li>${pt}</li>`).join('')}</ul></div>`).join('');
+    <ul>${blk.points.map(pt => <li>${pt}</li>).join('')}</ul></div>`).join('');
   hideFeedbackBanner();
   renderCertPreview(res);
 }
@@ -156,12 +183,12 @@ function copyResultText() {
   if (!latestResult) return;
   const noteData = GUIDANCE_NOTES[latestResult.mode][latestResult.primaryType];
   const lines = [
-    'VAK വ്യക്തിത്വ നിർണ്ണയം — റിസൾട്ട്', `പേര്: ${latestResult.name}`, `വിഭാഗം: ${latestResult.modeLabel}`,
-    `പ്രധാന ഫലം: ${latestResult.dominantTitle}`,
-    `Visual: ${latestResult.percentages.V}% | Auditory: ${latestResult.percentages.A}% | Kinesthetic: ${latestResult.percentages.K}%`,
-    '', `--- ${noteData.title} ---`,
+    'VAK വ്യക്തിത്വ നിർണ്ണയം — റിസൾട്ട്', പേര്: ${latestResult.name}, വിഭാഗം: ${latestResult.modeLabel},
+    പ്രധാന ഫലം: ${latestResult.dominantTitle},
+    Visual: ${latestResult.percentages.V}% | Auditory: ${latestResult.percentages.A}% | Kinesthetic: ${latestResult.percentages.K}%,
+    '', --- ${noteData.title} ---,
   ];
-  noteData.blocks.forEach(blk => { lines.push(`\n${blk.heading}`); blk.points.forEach(pt => lines.push(`• ${pt}`)); });
+  noteData.blocks.forEach(blk => { lines.push(\n${blk.heading}); blk.points.forEach(pt => lines.push(• ${pt})); });
   const text = lines.join('\n');
   const done = ok => ok ? showFeedbackBanner('റിസൾട്ടും കുറിപ്പും കോപ്പി ചെയ്തിട്ടുണ്ട്.') : showFeedbackBanner('കോപ്പി ചെയ്യാൻ സാധിച്ചില്ല; പ്രിന്റ് / PDF ഉപയോഗിക്കാം.', false);
   if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); return; }
@@ -186,4 +213,4 @@ renderQuestions(); updateProgress();
 
 // Keep the sticky progress card out of the way while a result is on screen.
 new MutationObserver(() => { document.querySelector('.progress').style.display = $('resultSection').hidden ? '' : 'none'; })
-  .observe($('resultSection'), { attributes: true, attributeFilter: ['hidden'] });
+  .observe($('resultSection'), { attributes: true, attributeFilter: ['hidden'] })

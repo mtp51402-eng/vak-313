@@ -3,7 +3,7 @@ const LOCAL_KEY = 'vak_assessments_local_v1';
 const PIN_KEY = 'vak_admin_hash';
 const DEFAULT_CODE = 'ADMIN786';
 const PIN_SALT = 'vak-v1:';
-const cfg = window.VAKCFG;
+const cfg = window.VAKCFG || {};
 let adminRecordsCache = [], selected = new Set(), isAdminUnlocked = false, isOpeningAdmin = false;
 let cloudToken = null, cloudExp = 0;
 
@@ -65,14 +65,23 @@ async function savePin() {
 }
 
 /* ---------- Firebase Realtime Database (REST) ---------- */
-function dbUrl(path, auth) { return `${cfg.DB_URL}/${cfg.ROOT}/${path}.json` + (auth && cloudToken ? `?auth=${encodeURIComponent(cloudToken)}` : ''); }
+function dbUrl(path, auth) {
+  const base = String(cfg.DB_URL || '').replace(/\/+$/, '');
+  const root = String(cfg.ROOT || 'vak').replace(/^\/+|\/+$/g, '');
+  return ${base}/${root}/${path}.json + (auth && cloudToken ? ?auth=${encodeURIComponent(cloudToken)} : '');
+}
 async function fetchT(url, opt, ms) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), ms || 8000);
   try { return await fetch(url, { ...(opt || {}), signal: c.signal }); } finally { clearTimeout(t); }
 }
 async function cloudPut(rec) {
-  const body = { ...rec }; delete body.synced; delete body.source;
-  const r = await fetchT(dbUrl('records/' + encodeURIComponent(rec.id)), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const body = { ...rec, category: rec.category || rec.dominantTitle || '' };
+  delete body.synced; delete body.source;
+  const r = await fetchT(dbUrl('records/' + encodeURIComponent(rec.id), true), {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
   return r.ok;
 }
 async function syncPending() {
@@ -84,17 +93,20 @@ async function syncPending() {
 window.addEventListener('online', syncPending);
 setTimeout(syncPending, 3000);
 
-async function saveResultToFirebaseAndLocal() {
+async function saveResultToFirebaseAndLocal(autoMode = false) {
   if (!latestResult) return;
-  const btn = $('saveResultBtn'); btn.disabled = true; btn.textContent = 'സേവ് ചെയ്യുന്നു...';
-  const rec = { ...latestResult, synced: false };
+  const btn = $('saveResultBtn');
+  if (btn && !autoMode) { btn.disabled = true; btn.textContent = 'സേവ് ചെയ്യുന്നു...'; }
+  const rec = { ...latestResult, category: latestResult.dominantTitle || '', synced: false };
   lsSet([rec, ...lsGet().filter(r => r.id !== rec.id)].slice(0, 500));
   let cloud = false;
   if (cloudOn()) { try { cloud = await cloudPut(rec); } catch (e) {} }
   if (cloud) lsSet(lsGet().map(r => r.id === rec.id ? { ...r, synced: true } : r));
-  btn.disabled = false; btn.textContent = 'റിസൾട്ട് സേവ് ചെയ്യുക';
-  showFeedbackBanner(cloud ? 'റിസൾട്ട് Firebase-ലും ഈ ഉപകരണത്തിലും സേവ് ചെയ്തിട്ടുണ്ട്.'
-    : 'റിസൾട്ട് ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തിട്ടുണ്ട് (ഇന്റർനെറ്റ്/Firebase റൂൾസ് ശരിയാകുമ്പോൾ ക്ലൗഡിലേക്ക് സ്വയം അയക്കും).');
+  if (btn && !autoMode) { btn.disabled = false; btn.textContent = 'റിസൾട്ട് സേവ് ചെയ്യുക'; }
+  if (!autoMode && typeof showFeedbackBanner === 'function') {
+    showFeedbackBanner(cloud ? 'റിസൾട്ട് Firebase-ലും ഈ ഉപകരണത്തിലും സേവ് ചെയ്തിട്ടുണ്ട്.'
+      : 'റിസൾട്ട് ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തിട്ടുണ്ട് (ഇന്റർനെറ്റ്/Firebase റൂൾസ് ശരിയാകുമ്പോൾ ക്ലൗഡിലേക്ക് സ്വയം അയക്കും).');
+  }
   if (isAdminUnlocked) await refreshAdminRecords();
 }
 
@@ -105,7 +117,7 @@ async function cloudSignIn() {
   if (!cfg.API_KEY || !cfg.ADMIN_EMAIL) { st.textContent = 'config.js ൽ API_KEY, ADMIN_EMAIL ചേർക്കണം.'; return; }
   try {
     st.textContent = 'സൈൻ ഇൻ ചെയ്യുന്നു...';
-    const r = await fetchT(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(cfg.API_KEY)}`, {
+    const r = await fetchT(https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(cfg.API_KEY)}, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: cfg.ADMIN_EMAIL, password: $('cloudPass').value, returnSecureToken: true })
     });
@@ -127,7 +139,7 @@ async function refreshAdminRecords() {
       if (!r.ok) throw new Error(r.status);
       const j = (await r.json()) || {};
       Object.keys(j).forEach(k => map.set(k, { ...(map.get(k) || {}), ...j[k], id: k, source: 'Firebase' }));
-      note = 'Firebase + ഈ ഉപകരണം'; cs.textContent = '☁ ക്ലൗഡ് ബന്ധിപ്പിച്ചു';
+      note = 'Firebase + ഈ ഉപകരണം'; cs.textContent = '☁️ ക്ലൗഡ് ബന്ധിപ്പിച്ചു';
     } catch (e) { note = 'ക്ലൗഡ് വായിക്കാൻ കഴിഞ്ഞില്ല (Rules/Sign-in പരിശോധിക്കുക) — ഈ ഉപകരണത്തിലെ റെക്കോർഡുകൾ'; }
   } else if (cfg.API_KEY) cs.textContent = 'എല്ലാ ഉപകരണങ്ങളിലെയും റെക്കോർഡ് കാണാൻ Cloud Sign-in ചെയ്യുക.';
   st.textContent = note;
@@ -141,11 +153,11 @@ function filteredRecords() {
 function pdfList() { const f = filteredRecords(), s = f.filter(r => selected.has(r.id)); return s.length ? s : f; }
 function updatePdfBtn() {
   const f = filteredRecords(), n = f.filter(r => selected.has(r.id)).length;
-  $('pdfBtn').textContent = n ? `⬇ PDF (തിരഞ്ഞെടുത്ത ${n})` : `⬇ PDF (എല്ലാം ${f.length})`;
+  $('pdfBtn').textContent = n ? ⬇️ PDF (തിരഞ്ഞെടുത്ത ${n}) : ⬇️ PDF (എല്ലാം ${f.length});
 }
 function renderAdminRecordsList() {
   const f = filteredRecords(), list = $('adminRecordsList');
-  $('adminSummaryCount').textContent = `കാണുന്ന റെക്കോർഡുകൾ: ${f.length} / ആകെ: ${adminRecordsCache.length}`;
+  $('adminSummaryCount').textContent = കാണുന്ന റെക്കോർഡുകൾ: ${f.length} / ആകെ: ${adminRecordsCache.length};
   updatePdfBtn();
   if (!f.length) { list.innerHTML = '<div class="rec" style="display:block">റെക്കോർഡുകൾ ഒന്നും ലഭ്യമല്ല.</div>'; $('selAll').checked = false; return; }
   list.innerHTML = f.map((it, i) => {
@@ -153,7 +165,7 @@ function renderAdminRecordsList() {
     return `<div class="rec">
       <input type="checkbox" ${selected.has(it.id) ? 'checked' : ''} onchange="toggleSel('${id}',this.checked)" aria-label="തിരഞ്ഞെടുക്കുക">
       <div><b>${i + 1}. ${escapeHtml(it.name || 'പേരില്ലാത്തത്')}</b>
-        <div class="tags"><span class="tag">${escapeHtml(it.dominantTitle || '')}</span><span class="tag src">${escapeHtml(it.source || 'Local')}${it.synced === false ? ' • ⏳ sync' : ''}</span></div>
+        <div class="tags"><span class="tag">${escapeHtml(it.dominantTitle || it.category || '')}</span><span class="tag src">${escapeHtml(it.source || 'Local')}${it.synced === false ? ' • ⏳ sync' : ''}</span></div>
         <div class="pcts"><span class="pv">V ${p.V ?? 0}%</span><span class="pa">A ${p.A ?? 0}%</span><span class="pk">K ${p.K ?? 0}%</span></div>
         <div class="sm-line">${escapeHtml(it.modeLabel || '')} • ${escapeHtml(it.createdAt || '')}</div></div>
       <div class="ops"><button type="button" class="btn sm" onclick="viewAdminRecord('${id}')">കാണുക</button>
