@@ -3,6 +3,6 @@
 window.VAKCFG = {
   DB_URL: "https://cv-game-fa1cb-default-rtdb.asia-southeast1.firebasedatabase.app",
   ROOT: "vak",
-  API_KEY: "AIzaSyC8XanqiX3NlRIP7l6ApB6yo6Ks2a7Q3QE",        // Firebase Project settings -> Web API Key (same value as the IQ/SQ app)
+  API_KEY: "",        // Firebase Project settings -> Web API Key (same value as the IQ/SQ app)
   ADMIN_EMAIL: "cvhakeem313@gmail.com"
 };

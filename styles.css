@@ -150,3 +150,14 @@ input:focus,select:focus{outline:none;border-color:var(--brand);background:#fff;
   .no-print,.topbar,.foot,.hero,.questions,.progress,.submit,.install-btn,.modal,.admin,.cert-card .actions{display:none!important}
   .card{box-shadow:none!important;break-inside:avoid}
 }
+
+/* hero additions */
+h1{font-size:clamp(1.35rem,4.2vw,1.9rem)}
+.tri{display:flex;gap:5px;margin:0 0 14px}
+.tri i{height:5px;width:46px;border-radius:3px;display:block}
+.tri i:nth-child(1){background:var(--v)}.tri i:nth-child(2){background:var(--a)}.tri i:nth-child(3){background:var(--k)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.trio div{display:flex;flex-direction:column;gap:6px;padding:12px 12px;border-radius:14px;font-size:.8rem;font-weight:700;line-height:1.45}
+.trio svg{width:22px;height:22px}
+.trio .v{background:var(--v-l);color:var(--v)}.trio .a{background:var(--a-l);color:var(--a-d)}.trio .k{background:var(--k-l);color:var(--k-d)}
+@media(max-width:560px){.hero{padding:22px 18px}.hero>p{font-size:.9rem}.trio{grid-template-columns:1fr}.trio div{flex-direction:row;align-items:center}}

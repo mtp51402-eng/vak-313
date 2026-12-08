@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>VAK വ്യക്തിത്വ നിർണ്ണയം</title>
-<meta name="description" content="Visual, Auditory, Kinesthetic വ്യക്തിത്വ നിർണ്ണയം — സർട്ടിഫിക്കറ്റ് സഹിതം">
+<meta name="description" content="Visual, Auditory, Kinesthetic വ്യക്തിത്വം തിരിച്ചറിഞ്ഞ് ബന്ധങ്ങൾ ശക്തമാക്കാം">
 <meta name="theme-color" content="#5b4bf0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,8 +38,14 @@
       <span class="chip a"><svg><use href="#i-ear"/></svg>Auditory</span>
       <span class="chip k"><svg><use href="#i-hand"/></svg>Kinesthetic</span>
     </div>
-    <h1>നിങ്ങൾ എങ്ങനെയാണ് പഠിക്കുന്നത്, ഇടപഴകുന്നത്?</h1>
-    <p>കാണുന്നതിലൂടെയോ (<b>Visual</b>), കേൾക്കുന്നതിലൂടെയോ (<b>Auditory</b>), അനുഭവിച്ചറിഞ്ഞും പ്രവർത്തിച്ചുമാണോ (<b>Kinesthetic</b>) കാര്യങ്ങൾ കൂടുതൽ വ്യക്തമായി മനസ്സിലാക്കുന്നത് എന്ന് ലളിതമായ ചോദ്യങ്ങളിലൂടെ കണ്ടെത്താം. അവസാനം നിങ്ങളുടെ പേരിൽ ഒരു സർട്ടിഫിക്കറ്റും ലഭിക്കും.</p>
+    <h1>നിങ്ങളെ തിരിച്ചറിയൂ, മറ്റുള്ളവരുമായി കൂടുതൽ അടുക്കൂ</h1>
+    <div class="tri" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p>ചിലർ കണ്ടറിയുന്നു (<b>Visual</b>), ചിലർ കേട്ടറിയുന്നു (<b>Auditory</b>), ചിലർ ചെയ്തറിയുന്നു (<b>Kinesthetic</b>). നിങ്ങൾ ഏത് വിഭാഗക്കാരനാണെന്ന് ലളിതമായ ചോദ്യങ്ങളിലൂടെ അറിയാം. അത് മനസ്സിലാക്കിയാൽ മറ്റുള്ളവരോട് അവർക്ക് ഇഷ്ടമുള്ള രീതിയിൽ സംസാരിക്കാനും പെരുമാറാനും കഴിയും. അങ്ങനെ കുടുംബത്തിലും സൗഹൃദത്തിലും ജോലിയിലും നല്ല മാനസിക അടുപ്പം ഉണ്ടാക്കാനും ബന്ധങ്ങൾ ശക്തമാക്കാനും പറ്റും.</p>
+    <div class="trio">
+      <div class="v"><svg><use href="#i-eye"/></svg><span>കാണുമ്പോൾ മനസ്സിലാക്കുന്നവർ</span></div>
+      <div class="a"><svg><use href="#i-ear"/></svg><span>കേൾക്കുമ്പോൾ മനസ്സിലാക്കുന്നവർ</span></div>
+      <div class="k"><svg><use href="#i-hand"/></svg><span>ചെയ്യുമ്പോൾ മനസ്സിലാക്കുന്നവർ</span></div>
+    </div>
 
     <div class="field">
       <label for="participantName">പേര് <span class="req">*</span></label>
@@ -67,8 +73,8 @@
   <section id="questionsContainer" class="questions"></section>
 
   <section class="submit no-print">
-    <h2>റിസൾട്ടും സർട്ടിഫിക്കറ്റും കാണുക</h2>
-    <p>പേര് നൽകിയ ശേഷം Visual, Auditory, Kinesthetic ശതമാനവും വിശദമായ കുറിപ്പും നിങ്ങളുടെ സർട്ടിഫിക്കറ്റും കാണാം.</p>
+    <h2>നിങ്ങളുടെ വ്യക്തിത്വം അറിയൂ</h2>
+    <p>Visual, Auditory, Kinesthetic ശതമാനവും, മറ്റുള്ളവരുമായി എങ്ങനെ കൂടുതൽ അടുക്കാം എന്നതിനുള്ള കുറിപ്പും ഇവിടെ കാണാം.</p>
     <div id="submitValidationMsg" class="err" hidden></div>
     <button type="button" class="cta" onclick="calculateAndShowResult()">റിസൾട്ട് കാണുക</button>
   </section>
