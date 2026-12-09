@@ -154,6 +154,8 @@ function renderResultView(res) {
   $('noteBlocksContainer').innerHTML = noteData.blocks.map(blk => `
     <div class="blk" style="--bc:${COL[res.primaryType]}"><h4>${blk.heading}</h4>
     <ul>${blk.points.map(pt => `<li>${pt}</li>`).join('')}</ul></div>`).join('');
+  const head = res.mode === 'kids' ? 'ഇത്തരം കുട്ടികളോട് എങ്ങനെ പെരുമാറണം' : 'ഇത്തരം വ്യക്തികളോട് എങ്ങനെ പെരുമാറണം';
+  $('noteBlocksContainer').innerHTML = `<h3 class="secH">${head}</h3>` + $('noteBlocksContainer').innerHTML + extraSectionsHtml(res);
   hideFeedbackBanner();
   renderCertPreview(res);
 }
@@ -168,7 +170,7 @@ function copyResultText() {
     '', `--- ${noteData.title} ---`,
   ];
   noteData.blocks.forEach(blk => { lines.push(`\n${blk.heading}`); blk.points.forEach(pt => lines.push(`• ${pt}`)); });
-  const text = lines.join('\n');
+  const text = lines.join('\n') + extraText(latestResult);
   const done = ok => ok ? showFeedbackBanner('റിസൾട്ടും കുറിപ്പും കോപ്പി ചെയ്തിട്ടുണ്ട്.') : showFeedbackBanner('കോപ്പി ചെയ്യാൻ സാധിച്ചില്ല; പ്രിന്റ് / PDF ഉപയോഗിക്കാം.', false);
   if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); return; }
   const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';

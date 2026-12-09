@@ -161,3 +161,6 @@ h1{font-size:clamp(1.35rem,4.2vw,1.9rem)}
 .trio svg{width:22px;height:22px}
 .trio .v{background:var(--v-l);color:var(--v)}.trio .a{background:var(--a-l);color:var(--a-d)}.trio .k{background:var(--k-l);color:var(--k-d)}
 @media(max-width:560px){.hero{padding:22px 18px}.hero>p{font-size:.9rem}.trio{grid-template-columns:1fr}.trio div{flex-direction:row;align-items:center}}
+.secH{margin:22px 0 4px;font-size:1.05rem;color:var(--brand,#4b3fb0);padding-bottom:4px;border-bottom:2px solid var(--line)}
+.blocks .secH:first-child{margin-top:6px}
+.blk ul li b{color:#2a2960}
