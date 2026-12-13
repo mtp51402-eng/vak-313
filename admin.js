@@ -91,8 +91,6 @@ async function saveResultToFirebaseAndLocal() {
   let cloud = false;
   if (cloudOn()) { try { cloud = await cloudPut(rec); } catch (e) {} }
   if (cloud) lsSet(lsGet().map(r => r.id === rec.id ? { ...r, synced: true } : r));
-  if (latestResult && latestResult.id === rec.id) showFeedbackBanner(cloud ? 'ഫലം സ്വയം സേവ് ചെയ്തു (Firebase-ലും ഈ ഉപകരണത്തിലും).'
-    : 'ഫലം ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തു; ഇന്റർനെറ്റ് / Firebase റൂൾസ് ശരിയാകുമ്പോൾ ക്ലൗഡിലേക്ക് സ്വയം അയക്കും.');
   if (isAdminUnlocked) await refreshAdminRecords();
 }
 
