@@ -161,7 +161,7 @@ function renderAdminRecordsList() {
     const p = it.percentages || { V: 0, A: 0, K: 0 }, id = escapeHtml(it.id);
     return `<div class="rec">
       <input type="checkbox" ${selected.has(it.id) ? 'checked' : ''} onchange="toggleSel('${id}',this.checked)" aria-label="തിരഞ്ഞെടുക്കുക">
-      <div><b>${i + 1}. ${escapeHtml(it.name || 'പേരില്ലാത്തത്')}</b>
+      <div><b>${i + 1}. ${escapeHtml(it.name || 'പേരില്ലാത്തത്')}${it.age ? ` (${escapeHtml(it.age)} വയസ്സ്)` : ''}</b>
         <div class="tags"><span class="tag">${escapeHtml(it.dominantTitle || '')}</span><span class="tag src">${escapeHtml(it.source || 'Local')}${it.synced === false ? ' • ⏳ sync' : ''}</span></div>
         <div class="pcts"><span class="pv">V ${p.V ?? 0}%</span><span class="pa">A ${p.A ?? 0}%</span><span class="pk">K ${p.K ?? 0}%</span></div>
         <div class="sm-line">${escapeHtml(it.modeLabel || '')} • ${escapeHtml(it.createdAt || '')}</div></div>
@@ -179,6 +179,7 @@ function viewAdminRecord(id) {
   if (found.mode && found.mode !== currentMode) switchMode(found.mode);
   latestResult = found;
   $('participantName').value = found.name || ''; clearNameError();
+  if (found.age) { $('participantAge').value = found.age; clearAgeError(); }
   renderResultView(found);
   $('resultSection').hidden = false;
   $('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
