@@ -76,11 +76,6 @@ function clearNameError() {
   const input = $('participantName');
   if (input.value.trim().length > 0) { input.removeAttribute('aria-invalid'); $('nameErrorMsg').hidden = true; $('submitValidationMsg').hidden = true; }
 }
-function clearAgeError() {
-  const input = $('participantAge');
-  const v = parseInt(input.value, 10);
-  if (v >= 1 && v <= 110) { input.removeAttribute('aria-invalid'); $('ageErrorMsg').hidden = true; $('submitValidationMsg').hidden = true; }
-}
 async function validateNameOrBlock() {
   const input = $('participantName'); const nameVal = input.value.trim();
   if (nameVal && await isAdminCode(nameVal)) { openStealthAdminPanel(); return null; }
@@ -91,21 +86,10 @@ async function validateNameOrBlock() {
   }
   return nameVal;
 }
-function validateAgeOrBlock() {
-  const input = $('participantAge'); const v = parseInt(input.value, 10);
-  if (!v || v < 1 || v > 110) {
-    input.setAttribute('aria-invalid', 'true'); $('ageErrorMsg').hidden = false;
-    input.focus(); input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    return null;
-  }
-  return v;
-}
 
 async function calculateAndShowResult() {
   const nameVal = await validateNameOrBlock();
   if (!nameVal) return;
-  const ageVal = validateAgeOrBlock();
-  if (!ageVal) return;
   const totalQuestions = QUESTIONS[currentMode].length;
   let answeredCount = 0; const counts = { V: 0, A: 0, K: 0 };
   for (let i = 0; i < totalQuestions; i++) {
@@ -136,7 +120,7 @@ async function calculateAndShowResult() {
   };
   latestResult = {
     id: sessionId(nameVal, currentMode),
-    name: nameVal, age: ageVal, mode: currentMode,
+    name: nameVal, mode: currentMode,
     modeLabel: currentMode === 'kids' ? 'ചെറിയ കുട്ടികൾക്ക്' : 'മുതിർന്നവർ & കൗമാരക്കാർ',
     answeredCount, totalQuestions, counts,
     percentages: { V: vPct, A: aPct, K: kPct },
@@ -152,7 +136,7 @@ async function calculateAndShowResult() {
 
 function renderResultView(res) {
   $('resultNameHeading').textContent = res.name;
-  $('resultModeSubtitle').textContent = `${res.modeLabel}${res.age ? ' • ' + res.age + ' വയസ്സ്' : ''} • ${res.answeredCount}/${res.totalQuestions} ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകി`;
+  $('resultModeSubtitle').textContent = `${res.modeLabel} • ${res.answeredCount}/${res.totalQuestions} ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകി`;
   $('dominantBadgeText').textContent = res.dominantTitle;
   $('dominantBadge').style.background = `linear-gradient(110deg, ${COL[res.primaryType]}, ${COL_D[res.primaryType]})`;
   $('dominantDescriptionText').textContent = res.description;
@@ -200,7 +184,6 @@ function hideFeedbackBanner() { $('actionFeedbackBanner').hidden = true; }
 function resetAssessment() {
   selections.adults = {}; selections.kids = {}; latestResult = null; Object.keys(sessionIds).forEach(k => delete sessionIds[k]);
   $('participantName').value = ''; clearNameError();
-  $('participantAge').value = ''; clearAgeError();
   $('submitValidationMsg').hidden = true; $('resultSection').hidden = true;
   renderQuestions(); updateProgress();
   window.scrollTo({ top: 0, behavior: 'smooth' });
