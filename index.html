@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -55,10 +55,10 @@
 
     <div class="modes" role="tablist" aria-label="വിഭാഗം തിരഞ്ഞെടുക്കുക">
       <button id="tab-adults" type="button" role="tab" class="mode active" onclick="switchMode('adults')">
-        <span><b>മുതിർന്നവർ &amp; കൗമാരക്കാർ</b><small>24 ചോദ്യങ്ങൾ • വ്യക്തിത്വ &amp; ബന്ധ വിശകലനം</small></span><em>24</em>
+        <span><b>മുതിർന്നവർ &amp; കൗമാരക്കാർ <small class="age-range">(13 വയസ്സും അതിന് മുകളിലും)</small></b><small>24 ചോദ്യങ്ങൾ • വ്യക്തിത്വ &amp; ബന്ധ വിശകലനം</small></span><em>24</em>
       </button>
       <button id="tab-kids" type="button" role="tab" class="mode" onclick="switchMode('kids')">
-        <span><b>ചെറിയ കുട്ടികൾക്ക്</b><small>16 ചോദ്യങ്ങൾ • സ്വഭാവ &amp; മാർഗ്ഗനിർദ്ദേശം</small></span><em>16</em>
+        <span><b>ചെറിയ കുട്ടികൾക്ക് <small class="age-range">(3 മാസം മുതൽ 12 വയസ്സ് വരെ)</small></b><small>16 ചോദ്യങ്ങൾ • സ്വഭാവ &amp; മാർഗ്ഗനിർദ്ദേശം</small></span><em>16</em>
       </button>
     </div>
     <div id="kidsHelperBanner" class="note-amber" hidden><b>കുട്ടികൾക്കും മാതാപിതാക്കൾക്കും:</b> ചെറിയ കുട്ടികളുടെ കാര്യത്തിൽ മാതാപിതാക്കളോ മുതിർന്നവരോ കുട്ടിയുടെ ദൈനംദിന പെരുമാറ്റം ശ്രദ്ധിച്ച് ലളിതമായി ചോദ്യങ്ങൾ വായിച്ചു കൊടുത്ത് ഉത്തരം തിരഞ്ഞെടുക്കുക. ഒന്നിലധികം സ്വഭാവങ്ങൾ കാണുന്നുണ്ടെങ്കിൽ ഒന്നിലധികം ഓപ്ഷനുകളും തിരഞ്ഞെടുക്കാം.</div>
@@ -172,7 +172,7 @@
 <script src="data.js?v=1"></script>
 <script src="extra.js?v=1"></script>
 <script src="cert.js?v=1"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=5"></script>
 <script src="admin.js?v=2"></script>
 <script src="pwa.js?v=1"></script>
 </body>

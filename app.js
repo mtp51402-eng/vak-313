@@ -86,7 +86,6 @@ async function validateNameOrBlock() {
   }
   return nameVal;
 }
-
 async function calculateAndShowResult() {
   const nameVal = await validateNameOrBlock();
   if (!nameVal) return;
